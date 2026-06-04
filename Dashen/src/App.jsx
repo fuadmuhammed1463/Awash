@@ -1,0 +1,15 @@
+import { useSelector, useDispatch } from "react-redux";
+import { increment, decrement, reset } from "./redux/CounterSlice";
+
+export default function App() {
+  const count = useSelector(state =>state.counter.value);
+  const dispatch = useDispatch();
+return<>
+ <h1>REDUX</h1>
+ <h1>{count}</h1>
+ <button onClick={() => dispatch(increment())}>Increment</button>
+ <button onClick={() => dispatch(decrement())}>Decrement</button>
+ <button onClick={() => dispatch(reset())}>Reset</button>
+</>
+
+}
